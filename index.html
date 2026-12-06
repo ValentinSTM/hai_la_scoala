@@ -146,6 +146,32 @@ h3{margin:14px 0 8px;font-size:18px}
 .star{position:fixed;font-size:34px;pointer-events:none;z-index:50;animation:fly 1s forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
 .small{font-size:14px}
+.hstats{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px;cursor:pointer}
+.hstats span{background:#fff;box-shadow:var(--sh);border-radius:99px;padding:7px 11px;font-weight:900;font-size:15px}
+.cupbig{font-size:120px;line-height:1.1;animation:zoom .6s}
+.bigtxt{font-size:19px;font-weight:800;line-height:1.35}
+.plus{display:inline-block;background:var(--gold);color:#5a3b00;font-weight:900;font-size:22px;border-radius:14px;padding:6px 16px}
+.reveal{font-size:110px;width:170px;height:170px;margin:6px auto 10px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:#fff;animation:zoom .6s}
+.reveal.r0{box-shadow:0 0 0 5px #cfe0da}.reveal.r1{box-shadow:0 0 0 6px #4f7cff,0 0 24px #4f7cff}.reveal.r2{box-shadow:0 0 0 6px #a259ff,0 0 30px #a259ff}.reveal.r3{box-shadow:0 0 0 7px #ffc83d,0 0 40px #ffb300;animation:zoom .6s,pulse 1.2s infinite .6s}
+.rar{display:inline-block;border-radius:99px;padding:4px 12px;font-weight:900;color:#fff;font-size:15px}.rar.r0{background:#8aa39b}.rar.r1{background:#4f7cff}.rar.r2{background:#a259ff}.rar.r3{background:#e9a800}
+.sprog{display:flex;justify-content:space-between;font-weight:900;margin:10px 0 6px;gap:8px}
+.wbar{height:12px;background:#cfe9df;border-radius:7px;overflow:hidden}.wbar div{height:100%;background:var(--pri2)}
+.series.full{outline:3px solid var(--gold)}
+.coll{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.ci{position:relative;aspect-ratio:1;border-radius:14px;background:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;border:3px solid #cfe0da}
+.ci.r1{border-color:#4f7cff}.ci.r2{border-color:#a259ff}.ci.r3{border-color:#ffc83d}.ci.lock{background:#e3f1ec;font-size:20px;opacity:.7}
+.ci sup{position:absolute;right:-4px;top:-6px;background:var(--acc);color:#fff;font-size:12px;font-weight:900;border-radius:99px;padding:2px 6px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.week div{font-size:28px;border-radius:12px;padding:4px 0}.week .tdy{background:#fff3c4}
+.week small{display:block;font-size:13px;font-weight:900;color:var(--muted)}
+.cuprow{display:flex;justify-content:space-around;font-size:44px}.cuprow b{font-size:24px;margin-left:4px}
+.medals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.medal{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:8px 4px;font-size:34px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.medal small{font-size:12px;font-weight:800;text-align:center;line-height:1.2}.medal.off{opacity:.5;box-shadow:none;background:#e3f1ec}
+.lvbar{height:16px;background:#cfe9df;border-radius:9px;overflow:hidden;margin-top:8px}.lvbar div{height:100%;background:linear-gradient(90deg,var(--pri2),var(--gold))}
+.cuprow span,.medal{cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}.modal .card{max-width:420px;width:100%}
+.testbn{background:#ffe08a;text-align:center;font-weight:900;padding:6px;font-size:14px}
+
 </style>
 </head>
 <body>
@@ -155,9 +181,9 @@ h3{margin:14px 0 8px;font-size:18px}
 /* ================= DATE ================= */
 const SL={ro:'ro-RO',da:'da-DK'};
 const BUDDIES=['🐻','🦊','🐶','🦖','🐼','🐯','🐸','🤖'];
-const STICKERS=['🦖','🦕','🐙','🦄','🐳','🦁','🐯','🐼','🐨','🦊','🐸','🦉','🦋','🐞','🐢','🦈','🐬','🦜','🚒','🚓','🚑','🚜','🚀','🛸','🚂','🚁','⛵','🏎️','🦸','⚽','🏀','🎸','🎈','🌈','🍕','🍦'];
+
 const ROT=['story','bag','letters','scen','numbers','phrases','feel'];
-const ICO={story:'🏫',bag:'🎒',scen:'🤔',phrases:'🗣️',letters:'🔤',numbers:'🔢',feel:'😊',breathe:'🎈',album:'📒'};
+const ICO={story:'🏫',bag:'🎒',scen:'🤔',phrases:'🗣️',letters:'🔤',numbers:'🔢',feel:'😊',breathe:'🎈',album:'🏆'};
 
 const STORY=[
  {e:'⏰☀️',ro:'Dimineața mă trezesc, mă îmbrac și mănânc micul dejun.',da:'Om morgenen står jeg op, tager tøj på og spiser morgenmad.',w:'morgenmad'},
@@ -282,7 +308,7 @@ ro:{
  cdDone:'Acum ești școlar! Ce tare! 🎉', cdNone:'Hai să ne pregătim pentru școală! 🎒',
  sfo:n=>` La SFO mergi peste ${roPl(n,'zi','zile')}.`,
  todayM:'Misiunea de azi', go:'Începe!',
- k:{story:'Ziua mea la școală',bag:'Ghiozdanul',scen:'Ce faci dacă…?',phrases:'Cuvinte magice',letters:'Litere',numbers:'Numere',feel:'Emoții',breathe:'Respiră cu balonul',album:'Albumul meu'},
+ k:{story:'Ziua mea la școală',bag:'Ghiozdanul',scen:'Ce faci dacă…?',phrases:'Cuvinte magice',letters:'Litere',numbers:'Numere',feel:'Emoții',breathe:'Respiră cu balonul',album:'Trofeele mele'},
  parents:'👨‍👩‍👦 Pentru părinți',
  praise:n=>[`Bravo, ${n}!`,'Super!','Ce isteț ești!','Da! Exact!',`Minunat, ${n}!`,'Așa da!'],
  lookAgain:'Încet… uită-te încă o dată 👀', tryAgain:'Aproape! Mai încearcă 😊', gentle:'Hmm, poate altceva ajută mai mult. Mai încearcă!',
@@ -333,7 +359,7 @@ da:{
  cdDone:'Nu går du i skole! Hvor er du sej! 🎉', cdNone:'Lad os blive klar til skolen! 🎒',
  sfo:n=>` Du starter i SFO om ${n} ${n===1?'dag':'dage'}.`,
  todayM:'Dagens mission', go:'Start!',
- k:{story:'Min skoledag',bag:'Skoletasken',scen:'Hvad gør du, hvis…?',phrases:'Magiske ord',letters:'Bogstaver',numbers:'Tal',feel:'Følelser',breathe:'Træk vejret med ballonen',album:'Mit album'},
+ k:{story:'Min skoledag',bag:'Skoletasken',scen:'Hvad gør du, hvis…?',phrases:'Magiske ord',letters:'Bogstaver',numbers:'Tal',feel:'Følelser',breathe:'Træk vejret med ballonen',album:'Mine trofæer'},
  parents:'👨‍👩‍👦 Til forældre',
  praise:n=>[`Godt gået, ${n}!`,'Super!','Hvor er du klog!','Ja! Præcis!',`Flot, ${n}!`,'Sådan!'],
  lookAgain:'Stille og roligt… kig en gang til 👀', tryAgain:'Næsten! Prøv igen 😊', gentle:'Hmm, måske hjælper noget andet bedre. Prøv igen!',
@@ -373,17 +399,129 @@ da:{
  reset:'Slet alt fremskridt', resetSure:'Tryk igen for at bekræfte', saved:'Gemt ✔', close:'✔ Færdig'
 }};
 const L=()=>S.lang||'ro';
+/* --- colecția: serii de abțibilduri cu raritate și „Știai că…?” --- */
+const SERIES=[
+ {k:'dino',e:'🦖',ro:'Dinozauri și animale de demult',da:'Dinosaurer og fortidsdyr',it:[
+  ['🦖',3,'T-rex','T-rex','T-rex avea dinți mari cât o banană.','T-rex havde tænder, der var lige så store som en banan.'],
+  ['🦕',2,'Diplodocus','Diplodocus','Diplodocus era mai lung decât două autobuze puse unul după altul.','Diplodocus var længere end to busser efter hinanden.'],
+  ['🦣',1,'Mamut','Mammut','Mamutul avea blană groasă, ca să nu-i fie frig în Epoca de gheață.','Mammutten havde tyk pels, så den ikke frøs i istiden.'],
+  ['🦤',1,'Pasărea dodo','Dronte','Pasărea dodo nu putea zbura.','Dronten kunne ikke flyve.'],
+  ['🐊',0,'Crocodil','Krokodille','Crocodilii trăiau deja pe vremea dinozaurilor.','Krokodiller levede allerede på dinosaurernes tid.'],
+  ['🦈',0,'Rechin','Haj','Rechinii existau chiar înaintea dinozaurilor.','Hajer fandtes endda før dinosaurerne.'],
+  ['🐢',0,'Țestoasă','Skildpadde','Țestoasa își poartă casa în spate.','Skildpadden bærer sit hus på ryggen.'],
+  ['🪼',0,'Meduză','Vandmand','Meduzele nu au creier.','Vandmænd har ingen hjerne.']]},
+ {k:'forest',e:'🦊',ro:'Pădurea și natura',da:'Skoven og naturen',it:[
+  ['🦢',3,'Lebădă','Svane','Lebăda este pasărea națională a Danemarcei.','Svanen er Danmarks nationalfugl.'],
+  ['🦉',2,'Bufniță','Ugle','Bufnița își poate roti capul aproape de jur împrejur.','Uglen kan dreje hovedet næsten hele vejen rundt.'],
+  ['🦔',1,'Arici','Pindsvin','Ariciul doarme toată iarna.','Pindsvinet sover hele vinteren.'],
+  ['🦌',1,'Cerb','Hjort','Coarnele cerbului cad în fiecare an și cresc din nou.','Hjortens gevir falder af hvert år og vokser ud igen.'],
+  ['🦊',0,'Vulpe','Ræv','Vulpea aude un șoricel care foșnește sub zăpadă.','Ræven kan høre en mus under sneen.'],
+  ['🐿️',0,'Veveriță','Egern','Veverița ascunde alune și uită unele. Din ele cresc copaci noi!','Egernet gemmer nødder og glemmer nogle af dem. Så vokser der nye træer!'],
+  ['🐸',0,'Broască','Frø','Broasca își începe viața ca mormoloc, în apă.','Frøen starter sit liv som haletudse i vandet.'],
+  ['🐞',0,'Buburuză','Mariehøne','Buburuza mănâncă păduchii de pe plante și ajută grădina.','Mariehønen spiser bladlus og hjælper haven.'],
+  ['🦋',0,'Fluture','Sommerfugl','Fluturele simte gustul cu picioarele.','Sommerfuglen smager med fødderne.']]},
+ {k:'ocean',e:'🐳',ro:'Oceanul',da:'Havet',it:[
+  ['🐳',3,'Balenă','Hval','Balena albastră este cel mai mare animal care a trăit vreodată.','Blåhvalen er det største dyr, der nogensinde har levet.'],
+  ['🐙',2,'Caracatiță','Blæksprutte','Caracatița are trei inimi.','Blæksprutten har tre hjerter.'],
+  ['🐬',1,'Delfin','Delfin','Delfinii dorm cu o jumătate de creier trează.','Delfiner sover med den ene halvdel af hjernen vågen.'],
+  ['🦭',1,'Focă','Sæl','Focile trăiesc și în marea din jurul Danemarcei.','Sæler lever også i havet omkring Danmark.'],
+  ['🐡',0,'Pește-balon','Kuglefisk','Peștele-balon se umflă ca o minge când se sperie.','Kuglefisken puster sig op som en bold, når den bliver bange.'],
+  ['🦀',0,'Crab','Krabbe','Crabul merge într-o parte.','Krabben går sidelæns.'],
+  ['🐧',0,'Pinguin','Pingvin','Pinguinii nu pot zbura, dar înoată foarte repede.','Pingviner kan ikke flyve, men de svømmer meget hurtigt.'],
+  ['🐚',0,'Scoică','Konkylie','Dacă pui o scoică mare la ureche, auzi un vâjâit ca marea.','Hvis du holder en konkylie op til øret, hører du en susen som havet.']]},
+ {k:'cars',e:'🚒',ro:'Vehicule',da:'Køretøjer',it:[
+  ['🚂',3,'Tren','Tog','În Danemarca, trenul trece printr-un tunel pe sub mare.','I Danmark kører toget gennem en tunnel under havet.'],
+  ['🚒',2,'Mașină de pompieri','Brandbil','Dacă e nevoie de ajutor, în Danemarca se sună la 1-1-2.','Hvis der er brug for hjælp, ringer man 1-1-2 i Danmark.'],
+  ['🚑',1,'Ambulanță','Ambulance','Ambulanța are sirenă, ca mașinile să-i facă loc.','Ambulancen har udrykning, så bilerne gør plads.'],
+  ['🚁',1,'Elicopter','Helikopter','Elicopterul poate sta pe loc în aer.','Helikopteren kan stå stille i luften.'],
+  ['🚓',0,'Mașină de poliție','Politibil','Polițiștii ajută copiii care s-au rătăcit.','Politiet hjælper børn, der er faret vild.'],
+  ['🚜',0,'Tractor','Traktor','Tractorul are roți mari, ca să nu se împotmolească în noroi.','Traktoren har store hjul, så den ikke sidder fast i mudderet.'],
+  ['⛵',0,'Barcă cu pânze','Sejlbåd','Barca cu pânze merge cu ajutorul vântului.','Sejlbåden sejler ved hjælp af vinden.'],
+  ['🏎️',0,'Mașină de curse','Racerbil','Mașinile de curse au roți netede, ca să se țină bine de drum.','Racerbiler har glatte dæk, så de sidder godt fast på vejen.'],
+  ['🚲',0,'Bicicletă','Cykel','În Danemarca sunt mai multe biciclete decât mașini.','I Danmark er der flere cykler end biler.']]},
+ {k:'space',e:'🚀',ro:'Spațiul',da:'Rummet',it:[
+  ['🧑‍🚀',3,'Astronaut','Astronaut','În stația spațială, astronauții plutesc prin aer.','I rumstationen svæver astronauterne rundt.'],
+  ['🪐',2,'Saturn','Saturn','Saturn are inele făcute din gheață și pietre.','Saturn har ringe af is og sten.'],
+  ['🚀',1,'Rachetă','Raket','O rachetă trebuie să meargă foarte repede ca să ajungă în spațiu.','En raket skal flyve meget hurtigt for at komme ud i rummet.'],
+  ['☄️',1,'Cometă','Komet','Cometa are o coadă strălucitoare.','En komet har en lysende hale.'],
+  ['🌙',0,'Luna','Månen','Pe Lună nu e aer, de aceea astronauții poartă costume speciale.','Der er ingen luft på Månen, så astronauter har særlige dragter på.'],
+  ['☀️',0,'Soarele','Solen','Soarele este o stea.','Solen er en stjerne.'],
+  ['🌍',0,'Pământul','Jorden','Pământul se învârte o dată pe zi. De aceea avem zi și noapte.','Jorden drejer rundt én gang om dagen. Derfor har vi dag og nat.'],
+  ['⭐',0,'Stea','Stjerne','Stelele sunt sori foarte, foarte îndepărtați.','Stjerner er sole, der er meget, meget langt væk.'],
+  ['🛸',0,'OZN','UFO','OZN înseamnă un obiect zburător pe care nu-l recunoaștem.','UFO betyder en flyvende ting, som man ikke ved, hvad er.']]},
+ {k:'jungle',e:'🦁',ro:'Savana și jungla',da:'Savanne og jungle',it:[
+  ['🦁',3,'Leu','Løve','Leul e numit regele animalelor, dar doarme până la 20 de ore pe zi.','Løven kaldes dyrenes konge, men den sover op til 20 timer om dagen.'],
+  ['🐯',2,'Tigru','Tiger','Fiecare tigru are dungile lui, diferite de ale celorlalți.','Hver tiger har sine egne striber.'],
+  ['🐘',1,'Elefant','Elefant','Elefantul își folosește trompa ca pe o mână.','Elefanten bruger sin snabel som en hånd.'],
+  ['🦒',1,'Girafă','Giraf','Girafa are o limbă foarte lungă, închisă la culoare.','Giraffen har en meget lang, mørk tunge.'],
+  ['🐼',0,'Panda','Panda','Panda mănâncă bambus aproape toată ziua.','Pandaen spiser bambus næsten hele dagen.'],
+  ['🐨',0,'Koala','Koala','Puiul de koala stă în buzunarul de pe burta mamei.','Koalaungen bor i morens pung.'],
+  ['🦓',0,'Zebră','Zebra','Dungile zebrei sunt diferite la fiecare zebră.','Hver zebra har sit eget stribemønster.'],
+  ['🐒',0,'Maimuță','Abe','Unele maimuțe își folosesc coada ca pe o mână în plus.','Nogle aber bruger halen som en ekstra hånd.'],
+  ['🦜',0,'Papagal','Papegøje','Papagalii pot învăța să spună cuvinte.','Papegøjer kan lære at sige ord.']]},
+ {k:'fun',e:'🎈',ro:'Joacă și bucurii',da:'Leg og sjov',it:[
+  ['🦄',3,'Unicorn','Enhjørning','Unicornul e o creatură din povești. În Scoția este animalul național.','Enhjørningen findes i eventyr. I Skotland er den nationaldyr.'],
+  ['🧱',2,'Cărămizi de construit','Byggeklodser','Piesele LEGO au fost inventate în Danemarca.','LEGO-klodserne blev opfundet i Danmark.'],
+  ['🦸',1,'Supererou','Superhelt','Și tu ai o super-putere: poți învăța ceva nou în fiecare zi!','Du har også en superkraft: Du kan lære noget nyt hver dag!'],
+  ['🌈',1,'Curcubeu','Regnbue','Curcubeul apare când soarele luminează prin picăturile de ploaie.','Regnbuen kommer, når solen skinner gennem regndråber.'],
+  ['🎈',0,'Balon','Ballon','Baloanele cu heliu urcă, pentru că heliul e mai ușor decât aerul.','Balloner med helium stiger op, fordi helium er lettere end luft.'],
+  ['⚽',0,'Minge de fotbal','Fodbold','La fotbal joacă două echipe, fiecare cu câte 11 jucători.','I fodbold spiller to hold med 11 spillere hver.'],
+  ['🏀',0,'Baschet','Basketball','La baschet arunci mingea printr-un coș.','I basketball kaster man bolden gennem en kurv.'],
+  ['🎸',0,'Chitară','Guitar','Chitara are de obicei 6 coarde.','En guitar har som regel 6 strenge.'],
+  ['🍕',0,'Pizza','Pizza','Pizza vine din Italia.','Pizza kommer fra Italien.'],
+  ['🍦',0,'Înghețată','Is','Înghețata se topește repede când e cald.','Is smelter hurtigt, når det er varmt.']]}
+];
+const ITEMS=SERIES.flatMap(s=>s.it.map(a=>({id:a[0],r:a[1],ro:a[2],da:a[3],fro:a[4],fda:a[5],s:s.k})));
+const RARW={b:[55,30,12,3],g:[42,34,17,7]},DUPS=[3,5,10,20],PITY_E=5,PITY_L=14,SER_BONUS=30;
+const LV=[0,40,100,200,350,550],LVE=['🐣','🧭','🦉','🎒','🏅','👑'];
+const RX={
+ro:{rar:['obișnuit','rar','epic','legendar'],cupN:['','Cupa de bronz','Cupa de argint','Cupa de aur'],
+ cupMsg:['','Ai muncit și ai terminat runda! Bravo!','Foarte bine! Aproape fără greșeli!','Fără greșeli! Ești un campion!'],
+ tapGift:'Atinge cadoul!', daily:'🌅 Cadoul zilei', more:'🎁 Mai ai un cadou!',
+ noChest:m=>`Ai câștigat stele! Pentru un cadou nou, încearcă alt joc. De exemplu: ${m}.`,
+ newIt:'Abțibild nou în album!', dup:(n,k)=>`Încă unul la fel! Acum ai ${n}. Primești +${k} ⭐`,
+ fact:'Știai că…?', locked:'Încă nedescoperit. Ce o fi oare? 🤔',
+ serProg:(a,b)=>`${a} din ${b}`, serDone:(s,k)=>`Ai completat seria „${s}”! +${k} ⭐`,
+ room:'Trofeele mele', nextLvl:n=>`Încă ${n} ⭐ până la nivelul următor`, maxLvl:'Ai ajuns la cel mai mare nivel!',
+ levels:['Bobocel','Explorator','Isteț','Super-școlar','Campion','Maestru'], newLvl:n=>`Nivel nou: ${n}!`,
+ week:'Săptămâna mea', streak:n=>`🔥 ${n} ${n===1?'zi':'zile'} la rând`, streakSay:n=>`Te-ai jucat ${n} ${n===1?'zi':'zile'} la rând!`,
+ days:['L','Ma','Mi','J','V','S','D'], cups:'Cupele mele', medals:'Medaliile mele', album:'Albumul meu', newMedal:n=>`Medalie nouă: ${n}!`, newMedals:'Medalii noi!',
+ lockedMedal:n=>`${n}. Încă nu ai medalia asta.`,
+ ach:{first:'Prima rundă',r10:'10 runde',r30:'30 de runde',s3:'3 zile la rând',s7:'7 zile la rând',g3:'3 cupe de aur',g10:'10 cupe de aur',c10:'10 abțibilduri',c30:'30 de abțibilduri',call:'Tot albumul',ser1:'Prima serie completă',leg1:'Primul legendar',story3:'Povestea de 3 ori',bag5:'Ghiozdanul de 5 ori',explorer:'Toate jocurile',calm3:'Calm ca un balon',num10:'Numere până la 10',let10:'10 litere sigure',phr:'Toate cuvintele magice'}},
+da:{rar:['almindelig','sjælden','episk','legendarisk'],cupN:['','Bronzepokal','Sølvpokal','Guldpokal'],
+ cupMsg:['','Du arbejdede og blev færdig! Flot!','Rigtig godt! Næsten ingen fejl!','Ingen fejl! Du er en mester!'],
+ tapGift:'Tryk på gaven!', daily:'🌅 Dagens gave', more:'🎁 Du har en gave mere!',
+ noChest:m=>`Du har vundet stjerner! Prøv en anden leg for at få en ny gave. For eksempel: ${m}.`,
+ newIt:'Nyt klistermærke i albummet!', dup:(n,k)=>`Endnu et magen til! Nu har du ${n}. Du får +${k} ⭐`,
+ fact:'Vidste du…?', locked:'Ikke fundet endnu. Hvad mon det er? 🤔',
+ serProg:(a,b)=>`${a} af ${b}`, serDone:(s,k)=>`Du har fuldført serien „${s}”! +${k} ⭐`,
+ room:'Mine trofæer', nextLvl:n=>`${n} ⭐ mere til næste niveau`, maxLvl:'Du er på det højeste niveau!',
+ levels:['Kylling','Opdager','Klogt hoved','Superskolebarn','Mester','Stormester'], newLvl:n=>`Nyt niveau: ${n}!`,
+ week:'Min uge', streak:n=>`🔥 ${n} ${n===1?'dag':'dage'} i træk`, streakSay:n=>`Du har leget ${n} ${n===1?'dag':'dage'} i træk!`,
+ days:['M','Ti','O','To','F','L','S'], cups:'Mine pokaler', medals:'Mine medaljer', album:'Mit album', newMedal:n=>`Ny medalje: ${n}!`, newMedals:'Nye medaljer!',
+ lockedMedal:n=>`${n}. Den medalje har du ikke endnu.`,
+ ach:{first:'Første runde',r10:'10 runder',r30:'30 runder',s3:'3 dage i træk',s7:'7 dage i træk',g3:'3 guldpokaler',g10:'10 guldpokaler',c10:'10 klistermærker',c30:'30 klistermærker',call:'Hele albummet',ser1:'Første hele serie',leg1:'Første legendariske',story3:'Historien 3 gange',bag5:'Skoletasken 5 gange',explorer:'Alle legene',calm3:'Rolig som en ballon',num10:'Tal op til 10',let10:'10 sikre bogstaver',phr:'Alle magiske ord'}}};
+function rx(k,...a){const v=RX[L()][k];return typeof v==='function'?v(...a):v;}
+const itName=it=>L()==='da'?it.da:it.ro, itFact=it=>L()==='da'?it.fda:it.fro, serName=s=>L()==='da'?s.da:s.ro;
+const serOf=k=>SERIES.find(s=>s.k===k);
+
 function t(k,...a){const v=T[L()][k];return typeof v==='function'?v(...a):v;}
 const tx=o=>o[L()];
 
 /* ================= STARE ================= */
-const KEY='hai_la_scoala_v1';
+const IS_TEST=/\/test\//.test(location.pathname);
+const KEY0='hai_la_scoala_v1',KEY=IS_TEST?KEY0+'_test':KEY0;
+try{if(IS_TEST&&!localStorage.getItem(KEY)&&localStorage.getItem(KEY0))localStorage.setItem(KEY,localStorage.getItem(KEY0));}catch(e){}
 const DEF={lang:null,name:'',buddy:'🐻',school:'2027-08-09',sfo:'',stars:0,stickers:[],rot:0,numMax:5,numOk:0,letOk:{},today:{d:'',r:0,x:0},days:[],
-  settings:{len:5,maxRounds:4,speak:true,sound:true,vib:true,moves:true}};
+  settings:{len:5,maxRounds:4,speak:true,sound:true,vib:true,moves:true},
+  coll:{},cups:{1:0,2:0,3:0},rounds:0,kd:{},kc:{d:'',c:{}},badges:[],pity:{e:0,l:0},breaths:0,phOk:[],lvl:0,dayChest:'',migr:0};
 let S;
-try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));S.settings=Object.assign({},DEF.settings,S.settings||{});}catch(e){S=JSON.parse(JSON.stringify(DEF));}
+try{S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||'{}'));S.settings=Object.assign({},DEF.settings,S.settings||{});}catch(e){S=JSON.parse(JSON.stringify(DEF));}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function todayStr(d=new Date()){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+// mutăm abțibildurile vechi în noua colecție (nimic nu se pierde)
+if(!S.migr){(S.stickers||[]).forEach(e=>{if(ITEMS.some(x=>x.id===e))S.coll[e]=(S.coll[e]||0)+1;});
+  S.rounds=Math.max(S.rounds||0,(S.stickers||[]).length);S.migr=1;S.lvl=(()=>{let i=0;LV.forEach((v,j)=>{if(S.stars>=v)i=j;});return i;})();save();}
 function touchToday(){const d=todayStr();if(S.today.d!==d)S.today={d,r:0,x:0};if(!S.days.includes(d))S.days.push(d);}
 
 /* ================= UTILE ================= */
@@ -454,16 +592,18 @@ function countdown(){
 }
 function home(greet){
   touchToday();save();setFocus(false);updHdr();stopRound();
+  const cel=pendingCel();if(cel.length)return celebrate(cel,()=>home(greet));
   const m=ROT[S.rot%ROT.length];
   const tiles=['story','bag','scen','phrases','letters','numbers','feel','breathe','album'];
   view(`<div class="buddy"><div class="av" onclick="say(t('hello',nm())+' '+countdown(),true)">${S.buddy}</div><div class="bubble">${esc(t('hello',nm()))} ${countdown()}</div></div>
+  ${statsHtml()}
   <button class="hero" onclick="openK('${m}')"><span class="ico">${ICO[m]}</span><span><small>${t('todayM')}</small><b>${t('k')[m]}</b></span></button>
   <div class="tiles">${tiles.map(k=>`<button class="tile" onclick="openK('${k}')"><span class="ico">${ICO[k]}</span>${t('k')[k]}</button>`).join('')}</div>
   <button class="plink" onclick="gate(parents)">${t('parents')}</button>`);
   if(greet)say(t('meet',nm()));
 }
 function openK(k){
-  if(k==='album')return album();
+  if(k==='album')return trophies();
   if(k==='breathe')return breathe(home);
   if(k==='phrases')return phrasesList();
   if(limitReached())return doneToday();
@@ -534,7 +674,7 @@ function qScen(s){const os=shuf(s.o);
 }
 function qPhrase(p){const os=optsFrom(p,PHRASES,3);
   return {say:[tx(p.sit)+' '+t('sayWhat'),...os.map(o=>({t:o.da,lg:'da-DK'}))],bubble:tx(p.sit)+' '+t('sayWhat'),visual:`<div class="bigemo">${p.e}</div>`,
-   opts:os.map(o=>({html:`<span>🇩🇰 ${esc(o.da)}</span>`,sayOpt:o.da,sayLg:'da-DK',ok:o===p,fb:o===p&&L()==='ro'?`„${o.da}” = „${o.ro}”`:null})),cols:1,txt:1};
+   opts:os.map(o=>({html:`<span>🇩🇰 ${esc(o.da)}</span>`,sayOpt:o.da,sayLg:'da-DK',ok:o===p,fb:o===p&&L()==='ro'?`„${o.da}” = „${o.ro}”`:null})),cols:1,txt:1,meta:{ph:p.da}};
 }
 function qFeel(f){const os=optsFrom(f,FEEL,3);
   return {say:[t('feelQ',tx(f))],bubble:t('feelQ',tx(f)),visual:'',opts:os.map(o=>({html:`<span style="font-size:64px">${o.e}</span>`,ok:o===f,fb:o===f?tx(f.tip):null})),cols:3,breathe:f.breathe};
@@ -546,7 +686,7 @@ function qOrder(idx){const items=shuf(idx.map((si,rank)=>({si,rank})));
 /* ================= MOTORUL DE RUNDĂ ================= */
 let R=null,idleT=null;
 function stopRound(){clearTimeout(idleT);}
-function startRound(kind){R={kind,qs:GEN[kind](kind==='story'?2:S.settings.len),i:0};showQ();}
+function startRound(kind){R={kind,qs:GEN[kind](kind==='story'?2:S.settings.len),i:0,miss:0};showQ();}
 function pathHtml(){const n=R.qs.length;let h='';for(let i=0;i<n;i++)h+=`<i class="${i<R.i?'d':i===R.i?'now':''}"></i>`;return `<div class="path">${h}<b>🎁</b></div>`;}
 function showQ(){
   setFocus(true);const q=R.qs[R.i];q.tries=0;q.t0=performance.now();q.locked=false;
@@ -572,6 +712,7 @@ function choose(j){
     const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
     sound(q.tries?'ok':'great');buzz(30);S.stars++;updHdr();
     if(q.meta&&q.meta.let){const k=L()+q.meta.let;if(!q.tries)S.letOk[k]=(S.letOk[k]||0)+1;}
+    if(q.meta&&q.meta.ph&&!S.phOk.includes(q.meta.ph))S.phOk.push(q.meta.ph);
     if(q.meta&&q.meta.num&&!q.tries){S.numOk++;if(S.numOk>=15&&S.numMax<10){S.numMax=10;}if(S.numOk>=45&&S.numMax<20){S.numMax=20;}}
     save();
     const pr=pick(t('praise',nm()));
@@ -582,7 +723,7 @@ function choose(j){
     }else{bub(pr);say(pr);setTimeout(nextQ,1700);}
   }else{
     if(el.classList.contains('no'))return;
-    q.tries++;el.classList.add('shake','no');setTimeout(()=>el.classList.remove('shake'),400);sound('bad');buzz([20,40,20]);
+    q.tries++;R.miss++;el.classList.add('shake','no');setTimeout(()=>el.classList.remove('shake'),400);sound('bad');buzz([20,40,20]);
     const fast=performance.now()-q.t0<1300;
     const msg=o.fb||(q.txt?t('gentle'):fast?t('lookAgain'):t('tryAgain'));
     bub(msg);say(msg);
@@ -595,25 +736,91 @@ function tapOrder(j){
   if(it.rank===q.next){q.next++;el.classList.add('ok');el.insertAdjacentHTML('beforeend',`<span class="badge">${q.next}</span>`);sound('pop');
     document.querySelectorAll('.opt.glow').forEach(x=>x.classList.remove('glow'));
     if(q.next===q.items.length){q.locked=true;clearTimeout(idleT);sound('great');confetti();S.stars+=2;updHdr();save();const pr=pick(t('praise',nm()));bub(pr);say(pr);setTimeout(nextQ,1800);}
-  }else{q.tries++;el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);sound('bad');bub(t('tryAgain'));say(t('tryAgain'));
+  }else{q.tries++;R.miss++;el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);sound('bad');bub(t('tryAgain'));say(t('tryAgain'));
     if(q.tries>=2){const k=q.items.findIndex(x=>x.rank===q.next);$('o'+k).classList.add('glow');}}
 }
 function nextQ(){if(!R)return home();R.i++;if(R.i>=R.qs.length)endRound();else showQ();}
 
 /* ================= RECOMPENSĂ + PAUZĂ ================= */
+/* --- cufere: raritate cu prag garantat și preferință pentru ce nu are încă (ca în Academia) --- */
+function roll(boost){
+  const P=S.pity||(S.pity={e:0,l:0});P.e++;P.l++;let r;
+  if(P.l>=PITY_L)r=3;else if(P.e>=PITY_E)r=Math.random()<.8?2:3;
+  else{const w=boost?RARW.g:RARW.b;let x=Math.random()*100;r=0;for(let i=0;i<4;i++){if(x<w[i]){r=i;break;}x-=w[i];}}
+  if(r>=2)P.e=0;if(r>=3)P.l=0;
+  const pool=ITEMS.filter(x=>x.r===r),fresh=pool.filter(x=>!S.coll[x.id]);
+  return ((fresh.length&&Math.random()<.8)?pick(fresh):pick(pool)).id;
+}
+const owned=()=>ITEMS.filter(x=>S.coll[x.id]).length;
+const lvlIdx=()=>{let i=0;LV.forEach((v,j)=>{if(S.stars>=v)i=j;});return i;};
+function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(todayStr(d)))d.setDate(d.getDate()-1);while(set.has(todayStr(d))){n++;d.setDate(d.getDate()-1);}return n;}
+const sureLetters=()=>Object.keys(S.letOk).filter(k=>S.letOk[k]>=3).length;
+function medals(){const c=owned();return [
+  ['first','🚀',()=>S.rounds>=1],['r10','🎯',()=>S.rounds>=10],['r30','👑',()=>S.rounds>=30],
+  ['s3','🔥',()=>streak()>=3],['s7','📅',()=>streak()>=7],['g3','🏆',()=>(S.cups[3]||0)>=3],['g10','🥇',()=>(S.cups[3]||0)>=10],
+  ['c10','🐾',()=>c>=10],['c30','🦄',()=>c>=30],['call','🌟',()=>c>=ITEMS.length],
+  ['ser1','📚',()=>SERIES.some(s=>s.it.every(a=>S.coll[a[0]]))],['leg1','💎',()=>ITEMS.some(x=>x.r===3&&S.coll[x.id])],
+  ['story3','🏫',()=>(S.kd.story||0)>=3],['bag5','🎒',()=>(S.kd.bag||0)>=5],['explorer','🗺️',()=>ROT.every(k=>S.kd[k])&&S.breaths>=1],
+  ['calm3','🎈',()=>(S.breaths||0)>=3],['num10','🔢',()=>S.numMax>=10],['let10','🔤',()=>sureLetters()>=10],['phr','🗣️',()=>S.phOk.length>=PHRASES.length]];}
+let CELQ=[],PEND=[],CHNOTE='';
+function pendingCel(){
+  const out=CELQ.splice(0);
+  medals().forEach(([id,e,test])=>{if(!S.badges.includes(id)&&test()){S.badges.push(id);out.push({e,txt:rx('newMedal',rx('ach')[id]),m:1});}});
+  const li=lvlIdx();if(li>(S.lvl||0)){S.lvl=li;out.push({e:LVE[li],txt:rx('newLvl',rx('levels')[li])});}
+  save();return out;
+}
+function celebrate(list,then){
+  if(!list.length)return then();
+  setFocus(true);confetti();sound('great');buzz([40,60,40]);
+  let shown=list,rest=[];
+  const meds=list.filter(x=>x.m);
+  if(meds.length>2){shown=meds;rest=list.filter(x=>!x.m);   // multe medalii deodată: un singur ecran
+    view(`<div class="center"><h2>${rx('newMedals')}</h2><div class="medals">${meds.map(x=>`<div class="medal">${x.e}<small>${esc(x.txt.split(': ').pop())}</small></div>`).join('')}</div>
+     <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="celB">${t('cont')}</button></div></div>`);
+    say(rx('newMedals')+' '+meds.map(x=>x.txt.split(': ').pop()).join(', '));
+  }else{const x=list[0];rest=list.slice(1);
+    view(`<div class="center"><div class="cupbig">${x.e}</div><h2>${esc(x.txt)}</h2><div class="row" style="justify-content:center"><button class="btn" id="celB">${t('cont')}</button></div></div>`);
+    say(pick(t('praise',nm()))+' '+x.txt);}
+  $('celB').onclick=()=>celebrate(rest,then);
+}
 function endRound(){
   clearTimeout(idleT);touchToday();S.today.r++;
-  const k=R?R.kind:'';if(k===ROT[S.rot%ROT.length])S.rot++;
-  const free=STICKERS.filter(s=>!S.stickers.includes(s));const st=free.length?pick(free):pick(STICKERS);if(free.length)S.stickers.push(st);
+  const k=R?R.kind:'',n=R?(k==='bag'?4:R.qs.length):5,miss=R?(R.miss||0):0;
+  const cup=miss<=(n>=5?1:0)?3:miss<=Math.ceil(n*.6)?2:1;
+  S.cups[cup]=(S.cups[cup]||0)+1;S.rounds=(S.rounds||0)+1;S.kd[k]=(S.kd[k]||0)+1;
+  const bonus=cup*2;S.stars+=bonus;updHdr();
+  const wasMission=k===ROT[S.rot%ROT.length];if(wasMission)S.rot++;
+  // același joc nu dă cadou la nesfârșit: misiunea zilei dă mereu, celelalte de cel mult 2 ori pe zi
+  const d=todayStr();if(!S.kc||S.kc.d!==d)S.kc={d,c:{}};const used=S.kc.c[k]||0;S.kc.c[k]=used+1;
+  PEND=[];if(wasMission||used<2)PEND.push({id:roll(cup===3||wasMission)});
+  CHNOTE=PEND.length?'':rx('noChest',t('k')[ROT[S.rot%ROT.length]]);
+  if(S.dayChest!==d){S.dayChest=d;PEND.push({id:roll(false),daily:1});}
   save();R=null;setFocus(true);
-  view(`<div class="center"><div class="qbuddy" style="justify-content:center"><div class="av">${S.buddy}</div><div class="bubble" style="flex:none">${t('gift')}</div></div>
-   <button class="gift" id="gift" onclick="openGift('${st}')">🎁</button></div>`);
-  sound('great');say(pick(t('praise',nm()))+' '+t('gift'));
+  view(`<div class="center"><div class="cupbig">${['','🥉','🥈','🏆'][cup]}</div><h2>${rx('cupN')[cup]}</h2>
+   <p class="bigtxt">${rx('cupMsg')[cup]}</p><div class="plus">+${bonus} ⭐</div>${CHNOTE?`<p class="bigtxt">${esc(CHNOTE)}</p>`:''}<div id="chestArea">${chestArea()}</div></div>`);
+  sound('great');if(cup===3)confetti();
+  say(rx('cupN')[cup]+'! '+rx('cupMsg')[cup]+(CHNOTE?' '+CHNOTE:'')+(PEND.length?' '+rx('tapGift'):''));
 }
-function openGift(st){sound('great');confetti();buzz([40,60,40]);
-  view(`<div class="center"><div class="sticker">${st}</div><h2>${t('newSticker')}</h2><div class="row" style="justify-content:center"><button class="btn" onclick="afterRound()">${t('cont')}</button></div></div>`);
-  say(t('newSticker'));}
-function afterRound(){if(S.settings.moves&&!limitReached())moveBreak(home);else home();}
+function chestArea(){const c=PEND[0];
+  if(!c)return `<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" onclick="afterRound()">${t('cont')}</button></div>`;
+  return `<button class="gift" onclick="openChest()">${c.daily?'🌅':'🎁'}</button><p class="bigtxt">${c.daily?rx('daily')+' · ':''}${rx('tapGift')}</p>`;}
+function openChest(){
+  const c=PEND.shift();if(!c)return;const it=ITEMS.find(x=>x.id===c.id);if(!it)return afterRound();
+  const had=S.coll[it.id]||0;S.coll[it.id]=had+1;let extra=0;if(had){extra=DUPS[it.r];S.stars+=extra;}
+  const ser=serOf(it.s),sk=ser.it.filter(a=>S.coll[a[0]]).length;
+  if(!had&&sk===ser.it.length){S.stars+=SER_BONUS;CELQ.push({e:ser.e,txt:rx('serDone',serName(ser),SER_BONUS)});}
+  save();updHdr();
+  const msg=had?rx('dup',had+1,extra):rx('newIt');
+  view(`<div class="center"><div class="reveal r${it.r}">${it.id}</div><span class="rar r${it.r}">${rx('rar')[it.r]}</span>
+   <h2 style="margin:8px 0">${esc(itName(it))}</h2><p class="bigtxt">${had?'':'✨ '}${esc(msg)}</p>
+   <div class="sprog"><span>${ser.e} ${esc(serName(ser))}</span><span>${rx('serProg',sk,ser.it.length)}${sk===ser.it.length?' ✅':''}</span></div>
+   <div class="wbar"><div style="width:${sk/ser.it.length*100}%"></div></div>
+   <div class="fb" style="text-align:left">💡 <b>${rx('fact')}</b><p style="margin:6px 0 0">${esc(itFact(it))}</p></div>
+   ${PEND.length?`<p class="bigtxt">${rx('more')}</p>`:''}<div>${chestArea()}</div></div>`);
+  sound('great');confetti();if(it.r>=2)setTimeout(confetti,400);buzz(it.r>=2?[40,40,40,40,120]:[30,30,60]);
+  say(itName(it)+'! '+(it.r?rx('rar')[it.r]+'! ':'')+msg+' '+rx('fact')+' '+itFact(it));
+}
+function afterRound(){celebrate(pendingCel(),()=>{if(S.settings.moves&&!limitReached())moveBreak(home);else home();});}
 let mvT=null;
 function moveBreak(then){
   setFocus(true);const m=pick(MOVES);const dur=15;let left=dur;const C=2*Math.PI*62;
@@ -645,7 +852,7 @@ function storySay(i,force){const s=STORY[i];const parts=[];if(i===0)parts.push({
 let B=null;
 function bag(){
   setFocus(true);const ok=shuf(BAG.filter(b=>b.ok)).slice(0,4),no=shuf(BAG.filter(b=>!b.ok)).slice(0,2);
-  B={items:shuf(ok.concat(no)),need:4,got:0};R={kind:'bag',qs:[],i:0};
+  B={items:shuf(ok.concat(no)),need:4,got:0};R={kind:'bag',qs:[],i:0,miss:0};
   view(`<div class="qtop"><button class="iconbtn" onclick="home()">✖</button><div style="flex:1;text-align:center;font-weight:900;font-size:22px" id="bagc">0 / 4</div><button class="iconbtn" onclick="say(t('bagQ'),true)">🔊</button></div>
    <div class="qbuddy"><div class="av">${S.buddy}</div><div class="bubble" id="bub">${t('bagQ')}</div></div>
    <div class="bagbox" id="bagbox">🎒</div>
@@ -660,7 +867,7 @@ function tapBag(j){
     if(L()==='ro'){bub(`${it.e} ${it.ro} = 🇩🇰 ${it.da}${extra}`);speakSeq([{t:it.ro+'. În daneză:'},{t:it.da,lg:'da-DK',rate:.8},{t:extra}]);}
     else{bub(`${it.e} ${it.da}!${extra}`);say(it.da+'!'+extra);}
     if(B.got>=B.need){setTimeout(()=>{confetti();bub(t('bagDone'));say(t('bagDone'));setTimeout(endRound,2200);},1400);}
-  }else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);sound('bad');const m=t('bagNo',L()==='da'?it.da:it.ro);bub(it.e+' '+m);say(m);}
+  }else{R.miss++;el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);sound('bad');const m=t('bagNo',L()==='da'?it.da:it.ro);bub(it.e+' '+m);say(m);}
 }
 
 /* ================= RESPIRAȚIE ================= */
@@ -675,7 +882,7 @@ function breathe(then){
     if(phase==='in'){bal.classList.add('in');$('brt').textContent=t('breatheIn');say(t('breatheIn'));$('brn').textContent='🎈'.repeat(cyc+1);brT=setTimeout(()=>step('out'),4200);}
     else{bal.classList.remove('in');$('brt').textContent=t('breatheOut');say(t('breatheOut'));cyc++;
       if(cyc<N)brT=setTimeout(()=>step('in'),4200);
-      else brT=setTimeout(()=>{S.stars++;updHdr();save();sound('great');$('brt').textContent='';bub(t('breatheDone'));say(t('breatheDone'));
+      else brT=setTimeout(()=>{S.stars++;S.breaths=(S.breaths||0)+1;updHdr();save();sound('great');$('brt').textContent='';bub(t('breatheDone'));say(t('breatheDone'));
         $('brn').innerHTML=`<button class="btn" onclick="(${then===home?'home':'nextQ'})()">${t('cont')}</button>`;},4200);}};
   brT=setTimeout(()=>step('in'),2600);
 }
@@ -690,12 +897,44 @@ function phrasesList(){
 }
 function sayPh(i){const p=PHRASES[i];if(L()==='ro')speakSeq([{t:p.ro},{t:p.da,lg:'da-DK',rate:.8}],true);else sayDa(p.da,true);}
 
-/* ================= ALBUM ================= */
-function album(){setFocus(false);
-  view(`<h2>📒 ${t('albumT',S.stickers.length,STICKERS.length)}</h2><div class="album">${STICKERS.map(s=>S.stickers.includes(s)?`<div onclick="sound('pop')">${s}</div>`:`<div class="lock">❔</div>`).join('')}</div>
-  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" onclick="home()">${t('home')}</button></div>`);
-  say(t('albumT',S.stickers.length,STICKERS.length));}
-
+/* ================= TROFEELE MELE ================= */
+function statsHtml(){const li=lvlIdx(),cu=(S.cups[1]||0)+(S.cups[2]||0)+(S.cups[3]||0);
+  return `<div class="hstats" onclick="trophies()"><span>${LVE[li]} ${rx('levels')[li]}</span><span>🔥 ${streak()}</span><span>🏆 ${cu}</span><span>📒 ${owned()}/${ITEMS.length}</span></div>`;}
+function weekHtml(){const d=new Date(),dow=(d.getDay()+6)%7,mon=new Date(d);mon.setDate(d.getDate()-dow);let h='';
+  for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const s=todayStr(x);const fut=i>dow;
+    h+=`<div class="${i===dow?'tdy':''}">${S.days.includes(s)?'☀️':fut?'▫️':'☁️'}<small>${rx('days')[i]}</small></div>`;}
+  return `<div class="week">${h}</div>`;}
+function trophies(){
+  setFocus(false);stopRound();
+  const li=lvlIdx(),nx=LV[li+1],pct=nx?Math.round((S.stars-LV[li])/(nx-LV[li])*100):100;
+  const ach=rx('ach'),ml=medals(),sk=streak();
+  view(`<h2>🏆 ${rx('room')}</h2>
+  <div class="card center"><div style="font-size:64px;line-height:1">${LVE[li]}</div><h2 style="margin:4px 0">${rx('levels')[li]}</h2>
+   <div class="lvbar"><div style="width:${pct}%"></div></div><p class="muted" style="margin:6px 0 0;font-weight:800">⭐ ${S.stars} · ${nx?rx('nextLvl',nx-S.stars):rx('maxLvl')}</p></div>
+  <div class="card"><h3 style="margin-top:0">${rx('week')} · ${rx('streak',sk)}</h3>${weekHtml()}</div>
+  <div class="card"><h3 style="margin-top:0">${rx('cups')}</h3><div class="cuprow"><span>🏆<b>${S.cups[3]||0}</b></span><span>🥈<b>${S.cups[2]||0}</b></span><span>🥉<b>${S.cups[1]||0}</b></span></div></div>
+  <div class="card"><h3 style="margin-top:0">${rx('medals')} · ${S.badges.length}/${ml.length}</h3><div class="medals">${ml.map(([id,e])=>{const on=S.badges.includes(id);
+    return `<button class="medal ${on?'':'off'}" onclick="say(${on?'':`rx('lockedMedal',`}'${esc(ach[id]).replace(/'/g,"\\'")}'${on?'':')'},true)">${on?e:'🔒'}<small>${esc(ach[id])}</small></button>`;}).join('')}</div></div>
+  <h3>📒 ${rx('album')} · ${owned()}/${ITEMS.length}</h3>
+  ${SERIES.map(s=>{const k=s.it.filter(a=>S.coll[a[0]]).length,full=k===s.it.length;
+    return `<div class="card series ${full?'full':''}"><div class="sprog"><span>${s.e} ${esc(serName(s))}</span><span>${k}/${s.it.length}${full?' ✅':''}</span></div>
+     <div class="wbar"><div style="width:${k/s.it.length*100}%"></div></div>
+     <div class="coll">${s.it.map(a=>{const i=ITEMS.findIndex(x=>x.id===a[0]),n=S.coll[a[0]]||0;
+       return `<button class="ci r${a[1]} ${n?'':'lock'}" onclick="itemInfo(${i})">${n?a[0]:'❔'}${n>1?`<sup>×${n}</sup>`:''}</button>`;}).join('')}</div></div>`;}).join('')}
+  <div class="row" style="justify-content:center;margin:8px 0 18px"><button class="btn" onclick="home()">${t('home')}</button></div>`);
+  say(rx('room')+'. '+rx('levels')[li]+'. '+(sk?rx('streakSay',sk):''));
+}
+function itemInfo(i){const it=ITEMS[i];if(!it)return;const n=S.coll[it.id]||0;
+  const m=document.createElement('div');m.className='modal';m.onclick=e=>{if(e.target===m){m.remove();stopSpeak();}};
+  m.innerHTML=`<div class="card center">${n?`<div class="reveal r${it.r}">${it.id}</div><span class="rar r${it.r}">${rx('rar')[it.r]}</span>
+    <h2 style="margin:8px 0">${esc(itName(it))}${n>1?` <span class="muted">×${n}</span>`:''}</h2>
+    <div class="fb" style="text-align:left;margin-top:0">💡 <b>${rx('fact')}</b><p style="margin:6px 0 0">${esc(itFact(it))}</p></div>`
+    :`<div style="font-size:90px">❔</div><span class="rar r${it.r}">${rx('rar')[it.r]}</span><p class="bigtxt">${rx('locked')}</p>`}
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn">✔</button></div></div>`;
+  m.querySelector('.btn').onclick=()=>{m.remove();stopSpeak();};
+  document.body.appendChild(m);
+  say(n?itName(it)+'. '+itFact(it):rx('locked'),true);
+}
 /* ================= PĂRINȚI ================= */
 function gate(then){setFocus(false);stopSpeak();const a=11+rnd(9),b=6+rnd(4);window._gate={then,ans:a+b};
   view(`<div class="card"><h2>${t('gateQ',a,b)}</h2><input class="inp" id="ga" type="number" inputmode="numeric"><div class="row" style="margin-top:12px"><button class="btn sec" onclick="home()">${t('back')}</button><button class="btn" onclick="gateOk()">${t('ok')}</button></div></div>`);
@@ -719,7 +958,7 @@ function parents(){
    <label class="ck"><input type="checkbox" ${st.vib?'checked':''} onchange="pSet.ck('vib',this.checked)">${t('pVib')}</label>
    <label class="ck"><input type="checkbox" ${st.moves?'checked':''} onchange="pSet.ck('moves',this.checked)">${t('pMoves')}</label>
   </div>
-  <div class="card"><h3>${t('pProg')}</h3><div class="stat"><span>${t('sStars',S.stars)}</span><span>${t('sSt',S.stickers.length)}</span><span>${t('sDays',S.days.length)}</span><span>${t('sLet',sureLet)}</span><span>${t('sNum',S.numMax)}</span><span>${t('sToday',S.today.r)}</span></div></div>
+  <div class="card"><h3>${t('pProg')}</h3><div class="stat"><span>${t('sStars',S.stars)}</span><span>${t('sSt',owned())}</span><span>🏆 ${S.cups[3]||0} · 🥈 ${S.cups[2]||0} · 🥉 ${S.cups[1]||0}</span><span>🏅 ${S.badges.length}/${medals().length}</span><span>${t('sDays',S.days.length)}</span><span>${t('sLet',sureLet)}</span><span>${t('sNum',S.numMax)}</span><span>${t('sToday',S.today.r)}</span></div></div>
   <div class="card"><h3>${t('pTips')}</h3><ul class="tips">${t('tips').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   <div class="row" style="justify-content:space-between"><button class="btn sec sm" id="rst" onclick="resetAll()">${t('reset')}</button><button class="btn" onclick="home()">${t('close')}</button></div>`);
 }
@@ -738,9 +977,10 @@ function resetAll(){if(!rstArm){rstArm=true;$('rst').textContent=t('resetSure');
 
 /* ================= START ================= */
 updHdr();
+if(IS_TEST){const b=document.createElement('div');b.className='testbn';b.textContent=L()==='da'?'🧪 TESTVERSION — fremskridtet her er en kopi':'🧪 VERSIUNE DE TEST — progresul de aici e o copie';document.body.prepend(b);}
 if(!S.lang)ob1();else if(!S.name)ob2();else home();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!IS_TEST&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // Hai la școală: funcționează și fără internet după prima deschidere
-const CACHE = 'hai-la-scoala-v1';
+const CACHE = 'hai-la-scoala-v2';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
